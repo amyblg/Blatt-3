@@ -1,4 +1,4 @@
-public sealed class Veranstaltung permits Vorlesung, Uebung {
+public abstract sealed class Veranstaltung permits Vorlesung, Uebung {
     private String name;
     private Datum datum;
     private Zeit zeit;

@@ -247,6 +247,15 @@ public class Uni {
         System.out.println(bob.getLeistungskonto().info());
         System.out.println();
         System.out.println(carla.getLeistungskonto().info());
+        System.out.println();
+
+        System.out.println("=== Leistungen von Alice sortiert nach Note aufsteigend ===");
+        alice.getLeistungskonto().sortiertAusgeben(Leistung.nachNoteAufsteigend());
+        System.out.println();
+        System.out.println("=== Leistungen von Alice sortiert nach Name absteigend ===");
+        alice.getLeistungskonto().sortiertAusgeben(Leistung.nachBezeichnungAbsteigend());
+        System.out.println();
+
     }
 }
 

@@ -1,4 +1,6 @@
-public sealed class Leistung permits Pruefung, Abschlussarbeit {
+import java.util.Comparator;
+
+public abstract sealed class Leistung permits Pruefung, Abschlussarbeit {
     private final Student pruefling;
     private final Dozent pruefer;
     private final Datum datum;
@@ -20,4 +22,31 @@ public sealed class Leistung permits Pruefung, Abschlussarbeit {
     public Dozent getPruefer() { return pruefer; }
     public Datum getDatum() { return datum; }
     public float getNote() { return note; }
+
+
+    //Sortierungsaufgabe
+    public String getName(){ return "";}
+
+    public static Comparator<Leistung> nachNoteAufsteigend(){
+        return Comparator.comparingDouble(Leistung::getNote);
+    }
+    public static Comparator<Leistung> nachNoteAbsteigend() {
+        return nachNoteAufsteigend().reversed();
+    }
+
+    // Nach Datum:
+    public static Comparator<Leistung> nachDatumAufsteigend() {
+        return Comparator.comparing(Leistung::getDatum);
+    }
+    public static Comparator<Leistung> nachDatumAbsteigend(){
+        return nachDatumAufsteigend().reversed();
+    }
+
+    // Nach Name:
+    public static Comparator<Leistung> nachBezeichnungAufsteigend(){
+        return Comparator.comparing(Leistung::getName);
+    }
+    public static Comparator<Leistung> nachBezeichnungAbsteigend() {
+        return nachBezeichnungAufsteigend().reversed();
+    }
 }

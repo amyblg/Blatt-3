@@ -1,9 +1,8 @@
-public sealed class Person permits Student, Mitarbeiter{
+public abstract sealed class Person permits Student, Mitarbeiter{
     private final String name;
     private final Datum geburtsdatum;
     private String email;
-    private Veranstaltung[] veranstaltungen;
-    private int anzahlVeranstaltungen;
+    private Liste<Veranstaltung> veranstaltungen;
 
     public Person(String name, Datum geburtsdatum, String email, int maxVeranstaltungen) {
         if (name == null || name.trim().isEmpty()) throw new IllegalArgumentException("Ungültiger Name!");
@@ -11,8 +10,7 @@ public sealed class Person permits Student, Mitarbeiter{
         if (geburtsdatum == null) throw new IllegalArgumentException("Ungültiges Geburtsdatum!");
         this.geburtsdatum = geburtsdatum;
         setEmail(email);
-        this.veranstaltungen = new Veranstaltung[maxVeranstaltungen];
-        this.anzahlVeranstaltungen = 0;
+        this.veranstaltungen = new Liste<>(maxVeranstaltungen);
     }
 
     @Override   // überschreibt die vorhandene Methode aus Object.toString()
@@ -32,16 +30,11 @@ public sealed class Person permits Student, Mitarbeiter{
     }
 
     public int getAnzahlVeranstaltungen() {
-        return anzahlVeranstaltungen;
+        return veranstaltungen.getAnzahl();
     }
 
     public int veranstaltungSuchen(Veranstaltung v) {
-        for (int i = 0; i < anzahlVeranstaltungen; i++) {
-            if (veranstaltungen[i] == v) {
-                return i;
-            }
-        }
-        return -1;
+        return veranstaltungen.suchen(v); // ← delegieren!
     }
 
     public boolean veranstaltungHinzufuegen(Veranstaltung v) {
@@ -50,36 +43,15 @@ public sealed class Person permits Student, Mitarbeiter{
             System.out.println(this + ": " + v + " bereits enthalten.");
             return false;
         }
-        if (anzahlVeranstaltungen >= veranstaltungen.length) {
-            System.out.println(this + ": maximale Anzahl Veranstaltungen erreicht.");
-            return false;
-        }
-        veranstaltungen[anzahlVeranstaltungen] = v;
-        anzahlVeranstaltungen++;
+        veranstaltungen.hinzufuegen(v);
         return true;
     }
 
     public void veranstaltungEntfernen(Veranstaltung v) {
-        if (v == null) throw new IllegalArgumentException("Ungültige Veranstaltung!");
-        int index = veranstaltungSuchen(v);
-        if (index == -1) {
-            System.out.println(this + ": " + v + " nicht enthalten.");
-            return;
-        }
-        for (int i = index; i < anzahlVeranstaltungen  - 1; i++) {
-            veranstaltungen[i] = veranstaltungen[i + 1];
-        }
-        veranstaltungen[anzahlVeranstaltungen - 1] = null;
-        anzahlVeranstaltungen--;
+        veranstaltungen.entfernen(v);
     }
 
     public String veranstaltungenAusgeben() {
-        String ergebnis = "";
-        for (int i = 0; i < anzahlVeranstaltungen; i++) {
-            ergebnis += veranstaltungen[i];
-
-            if (i < anzahlVeranstaltungen - 1) ergebnis += ", ";
-        }
-        return ergebnis;
+        return veranstaltungen.ausgeben();
     }
 }

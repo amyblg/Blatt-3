@@ -1,3 +1,7 @@
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
 public final class Leistungskonto {
     private final Student inhaber;
     private Leistung[] leistungen;
@@ -50,5 +54,19 @@ public final class Leistungskonto {
             if (i < anzahlLeistungen - 1) ergebnis += "\n";
         }
         return ergebnis;
+    }
+
+    //Sortierungsaufgabe
+    public void sortiertAusgeben(Comparator<Leistung> comparator){
+        List<Leistung> sortierteLeistungen = new ArrayList<>();
+        for (int i = 0; i < anzahlLeistungen; i++) {
+            sortierteLeistungen.add(leistungen[i]); //Leistungen der Liste übertragen in neue Liste
+        }
+        // Sortieren mit Comparator:
+        sortierteLeistungen.sort(comparator);
+        // Ausgeben:
+        for (Leistung l : sortierteLeistungen) {
+            System.out.println(l);
+        }
     }
 }

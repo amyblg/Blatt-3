@@ -1,4 +1,4 @@
-public sealed class Raum permits Veranstaltungsraum, Buero {
+public abstract sealed class Raum permits Veranstaltungsraum, Buero {
     private final String raumNummer;
 
     public Raum(String raumNummer) {

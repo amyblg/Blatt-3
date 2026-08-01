@@ -7,7 +7,7 @@ public non-sealed class Mitarbeiter extends Person {
 
     public Mitarbeiter(String name, Datum geburtsdatum, String email, int maxVeranstaltungen,
                        int personalnummer, double gehalt, Buero buero, Integer telefonNummer) {
-        super(name, geburtsdatum, email, maxVeranstaltungen);
+        super(name, geburtsdatum, email, 2);
         if (personalnummer < 1000) throw new IllegalArgumentException("Ungültige Personalnummer!");
         this.personalNummer = personalnummer;
         setGehalt(gehalt);

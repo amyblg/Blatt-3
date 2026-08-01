@@ -22,4 +22,9 @@ public final class Pruefung extends Leistung {
     }
 
     public Veranstaltung getVeranstaltung() { return veranstaltung; }
+
+    @Override
+    public String getName() {
+        return veranstaltung.toString();
+    }
 }

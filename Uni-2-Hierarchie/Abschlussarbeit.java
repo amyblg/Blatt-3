@@ -26,4 +26,9 @@ public final class Abschlussarbeit extends Leistung{
 
     public Dozent getZweitpruefer() { return zweitpruefer; }
     public String getThema() { return thema; }
+
+    @Override
+    public String getName() {
+        return thema;
+    }
 }
